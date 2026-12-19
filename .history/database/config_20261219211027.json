@@ -1,0 +1,33 @@
+{
+  "website": {
+    "name": "XSON MOD",
+    "tagline": "PREMIUM CONTROL PANEL",
+    "version": "1.0.0",
+    "theme": "dark",
+    "primaryColor": "#ff1744",
+    "backgroundColor": "#08080d"
+  },
+  "features": {
+    "esp": true,
+    "combat": true,
+    "tools": true,
+    "skin": true
+  },
+  "servers": [
+    {
+      "name": "India",
+      "region": "Asia",
+      "enabled": true
+    },
+    {
+      "name": "Singapore",
+      "region": "Asia",
+      "enabled": true
+    },
+    {
+      "name": "Frankfurt",
+      "region": "Europe",
+      "enabled": true
+    }
+  ]
+}

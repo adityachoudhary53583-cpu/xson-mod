@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08080d">
+
+    <title>XSON MOD | Premium Control Panel</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <main class="login-container">
+
+        <div class="brand">
+            <div class="brand-icon">X</div>
+
+            <h1>XSON <span>MOD</span></h1>
+
+            <p>PREMIUM CONTROL PANEL</p>
+        </div>
+
+        <div class="login-card">
+
+            <div class="card-heading">
+                <h2>Welcome Back</h2>
+                <p>Login to access your dashboard</p>
+            </div>
+
+            <div class="login-tabs">
+                <button class="tab active" id="userTab">
+                    USER LOGIN
+                </button>
+
+                <button class="tab" id="adminTab">
+                    ADMIN LOGIN
+                </button>
+            </div>
+
+            <form id="userLoginForm">
+
+                <label for="accessKey">ACCESS KEY</label>
+
+                <input
+                    type="password"
+                    id="accessKey"
+                    placeholder="Enter your access key"
+                    required
+                    autocomplete="off"
+                >
+
+                <button type="submit" class="login-button">
+                    LOGIN TO DASHBOARD
+                </button>
+
+            </form>
+
+            <form id="adminLoginForm" hidden>
+
+                <label for="adminUsername">USERNAME</label>
+
+                <input
+                    type="text"
+                    id="adminUsername"
+                    placeholder="Admin username"
+                    required
+                    autocomplete="username"
+                >
+
+                <label for="adminPassword">PASSWORD</label>
+
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Admin password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <button type="submit" class="login-button">
+                    ADMIN LOGIN
+                </button>
+
+            </form>
+
+            <p id="loginMessage" role="status"></p>
+
+            <div class="security-note">
+                <span>●</span> SECURE LOGIN SYSTEM
+            </div>
+
+        </div>
+
+        <footer>
+            © 2026 XSON MOD. ALL RIGHTS RESERVED.
+        </footer>
+
+    </main>
+
+    <script src="js/login.js"></script>
+
+</body>
+</html>

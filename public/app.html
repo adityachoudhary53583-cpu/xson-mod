@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08080d">
+
+    <title>XSON MOD | User Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon small">X</div>
+                <h2>XSON <span>MOD</span></h2>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-menu">
+
+                <button class="menu-item active" data-page="overview">
+                    <span>▦</span> Dashboard
+                </button>
+
+                <button class="menu-item" data-page="features">
+                    <span>◈</span> Features
+                </button>
+
+                <button class="menu-item" data-page="servers">
+                    <span>◎</span> Servers
+                </button>
+
+                <button class="menu-item" data-page="account">
+                    <span>♙</span> My Account
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="user-mini">
+                    <div class="avatar">U</div>
+
+                    <div>
+                        <strong id="sideUsername">User</strong>
+                        <small>STANDARD USER</small>
+                    </div>
+                </div>
+
+                <button id="logoutBtn" class="logout-btn">
+                    ↪ Logout
+                </button>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <button id="menuToggle" class="menu-toggle">
+                    ☰
+                </button>
+
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>Welcome to XSON MOD Control Panel</p>
+                </div>
+
+                <div class="top-status">
+                    <span class="status-dot"></span>
+                    SYSTEM ONLINE
+                </div>
+
+            </header>
+
+            <section class="content-area">
+
+                <div class="welcome-section">
+                    <h1>Welcome, <span id="welcomeUsername">User</span></h1>
+                    <p>Manage your account and dashboard settings.</p>
+                </div>
+
+                <section class="page-section active" id="overview">
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <span>ACCOUNT STATUS</span>
+                            <h2 id="accountStatus">Loading...</h2>
+                            <small>Your account condition</small>
+                        </div>
+
+                        <div class="stat-card">
+                            <span>ACCESS KEYS</span>
+                            <h2 id="keyCount">0</h2>
+                            <small>Your assigned keys</small>
+                        </div>
+
+                        <div class="stat-card">
+                            <span>ACTIVE KEYS</span>
+                            <h2 id="activeKeyCount">0</h2>
+                            <small>Currently valid keys</small>
+                        </div>
+
+                    </div>
+
+                    <div class="panel-card">
+                        <h3>Account Overview</h3>
+                        <p>Welcome to your XSON MOD user dashboard.</p>
+                        <p class="info-text">
+                            Use the sidebar to view your configuration,
+                            servers and account information.
+                        </p>
+                    </div>
+
+                </section>
+
+                <section class="page-section" id="features">
+
+                    <div class="section-heading">
+                        <h2>Features Configuration</h2>
+                        <p>View available dashboard configuration modules.</p>
+                    </div>
+
+                    <div class="feature-grid">
+
+                        <div class="feature-card">
+                            <div class="feature-icon">◉</div>
+                            <h3>ESP</h3>
+                            <p id="espStatus">Loading...</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">⚔</div>
+                            <h3>Combat</h3>
+                            <p id="combatStatus">Loading...</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">⚙</div>
+                            <h3>Tools</h3>
+                            <p id="toolsStatus">Loading...</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">✦</div>
+                            <h3>Skin</h3>
+                            <p id="skinStatus">Loading...</p>
+                        </div>
+
+                    </div>
+
+                    <p class="info-text">
+                        These are informational dashboard settings only.
+                        They do not modify or interact with games.
+                    </p>
+
+                </section>
+
+                <section class="page-section" id="servers">
+
+                    <div class="section-heading">
+                        <h2>Available Servers</h2>
+                        <p>View configured server regions.</p>
+                    </div>
+
+                    <div id="serverList" class="server-list">
+                        Loading servers...
+                    </div>
+
+                </section>
+
+                <section class="page-section" id="account">
+
+                    <div class="section-heading">
+                        <h2>My Account</h2>
+                        <p>Your account information.</p>
+                    </div>
+
+                    <div class="panel-card account-details">
+                        <p>Username: <strong id="accountUsername">Loading...</strong></p>
+                        <p>Account ID: <strong id="accountId">Loading...</strong></p>
+                        <p>Account Status: <strong id="profileStatus">Loading...</strong></p>
+                    </div>
+
+                    <div class="panel-card">
+                        <h3>Access Key Information</h3>
+                        <div id="accessKeyList">Loading...</div>
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08080d">
+
+    <title>XSON MOD | Admin Panel</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon small">X</div>
+                <h2>XSON <span>MOD</span></h2>
+            </div>
+
+            <div class="admin-label">ADMINISTRATION</div>
+
+            <nav class="admin-menu">
+
+                <button class="admin-menu-item active" data-page="adminOverview">
+                    ▦ Dashboard
+                </button>
+
+                <button class="admin-menu-item" data-page="usersPage">
+                    ♙ Users Management
+                </button>
+
+                <button class="admin-menu-item" data-page="keysPage">
+                    🔑 Access Keys
+                </button>
+
+                <button class="admin-menu-item" data-page="settingsPage">
+                    ⚙ Configuration
+                </button>
+
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>SUPER ADMIN</small>
+                    </div>
+                </div>
+
+                <button id="adminLogoutBtn" class="logout-btn">
+                    ↪ Logout
+                </button>
+            </div>
+
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+
+                <button id="adminMenuToggle" class="menu-toggle">
+                    ☰
+                </button>
+
+                <div>
+                    <h2>Admin Control Panel</h2>
+                    <p>Manage your XSON MOD website</p>
+                </div>
+
+                <div class="admin-status">
+                    <span class="status-dot"></span>
+                    ADMIN ONLINE
+                </div>
+
+            </header>
+
+            <div class="admin-content">
+
+                <section class="admin-page active" id="adminOverview">
+
+                    <h1>Dashboard Overview</h1>
+                    <p class="admin-subtitle">Website statistics and activity.</p>
+
+                    <div class="admin-stats">
+
+                        <div class="admin-stat-card">
+                            <span>TOTAL USERS</span>
+                            <h2 id="totalUsers">0</h2>
+                        </div>
+
+                        <div class="admin-stat-card">
+                            <span>TOTAL KEYS</span>
+                            <h2 id="totalKeys">0</h2>
+                        </div>
+
+                        <div class="admin-stat-card">
+                            <span>ACTIVE KEYS</span>
+                            <h2 id="activeKeys">0</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="admin-panel-card">
+                        <h3>Welcome Administrator</h3>
+                        <p>
+                            Use the administration menu to manage users,
+                            access keys and website configuration.
+                        </p>
+                    </div>
+
+                </section>
+
+                <section class="admin-page" id="usersPage">
+
+                    <h1>Users Management</h1>
+                    <p class="admin-subtitle">Create and manage user accounts.</p>
+
+                    <div class="admin-panel-card">
+
+                        <h3>Create New User</h3>
+
+                        <form id="createUserForm" class="admin-form">
+
+                            <input
+                                type="text"
+                                id="newUsername"
+                                placeholder="Enter username"
+                                minlength="3"
+                                maxlength="30"
+                                required
+                            >
+
+                            <button type="submit" class="admin-primary-btn">
+                                + Create User
+                            </button>
+
+                        </form>
+
+                        <p id="userMessage" class="admin-message"></p>
+
+                    </div>
+
+                    <div class="admin-panel-card">
+
+                        <h3>Registered Users</h3>
+
+                        <div id="usersTable">
+                            Loading users...
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="admin-page" id="keysPage">
+
+                    <h1>Access Key Management</h1>
+                    <p class="admin-subtitle">Generate and revoke user access keys.</p>
+
+                    <div class="admin-panel-card">
+
+                        <h3>Generate Access Key</h3>
+
+                        <form id="createKeyForm" class="admin-form">
+
+                            <select id="keyUserId" required>
+                                <option value="">Select User</option>
+                            </select>
+
+                            <input
+                                type="number"
+                                id="keyDays"
+                                placeholder="Validity in days"
+                                min="1"
+                                max="3650"
+                                value="30"
+                                required
+                            >
+
+                            <button type="submit" class="admin-primary-btn">
+                                Generate Key
+                            </button>
+
+                        </form>
+
+                        <div id="generatedKeyBox" class="generated-key-box" hidden>
+                            <h4>Generated Access Key</h4>
+                            <code id="generatedKey"></code>
+
+                            <button id="copyKeyBtn" class="admin-secondary-btn">
+                                Copy Key
+                            </button>
+                        </div>
+
+                        <p id="keyMessage" class="admin-message"></p>
+
+                    </div>
+
+                </section>
+
+                <section class="admin-page" id="settingsPage">
+
+                    <h1>Website Configuration</h1>
+                    <p class="admin-subtitle">View website feature settings.</p>
+
+                    <div class="admin-panel-card">
+                        <h3>Configuration Modules</h3>
+                        <div id="adminConfigList">
+                            Loading configuration...
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+.login-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ff1744,
+        transparent
+    );
+}
+
+.login-tabs .tab {
+    transition: all 0.25s ease;
+}
+
+.login-tabs .tab:hover {
+    color: #ffffff;
+}
+
+#userLoginForm,
+#adminLoginForm {
+    animation: fadeIn 0.3s ease;
+}
+
+#loginMessage.success {
+    color: #00d68f;
+}
+
+#loginMessage.error {
+    color: #ff1744;
+}
+
+.security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
