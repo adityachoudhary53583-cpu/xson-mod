@@ -1,40 +1,15 @@
-const userTab = document.getElementById("userTab");
-const adminTab = document.getElementById("adminTab");
+const userLoginForm = document.getElementById("userLoginForm");
+const loginMessage = document.getElementById("loginMessage");
 
-const userForm = document.getElementById("userLoginForm");
-const adminForm = document.getElementById("adminLoginForm");
+userLoginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-const message = document.getElementById("loginMessage");
+    const accessKey = document.getElementById("accessKey").value.trim();
+    const button = userLoginForm.querySelector("button");
 
-function showMessage(text, type = "error") {
-    message.textContent = text;
-    message.className = type;
-}
-
-function switchTab(type) {
-    const isUser = type === "user";
-
-    userForm.hidden = !isUser;
-    adminForm.hidden = isUser;
-
-    userTab.classList.toggle("active", isUser);
-    adminTab.classList.toggle("active", !isUser);
-
-    message.textContent = "";
-    message.className = "";
-}
-
-userTab.addEventListener("click", () => {
-    switchTab("user");
-});
-
-adminTab.addEventListener("click", () => {
-    switchTab("admin");
-});
-
-async function login(data, button) {
     button.disabled = true;
-    showMessage("Please wait...");
+    button.textContent = "PLEASE WAIT...";
+    loginMessage.textContent = "";
 
     try {
         const response = await fetch("/api/auth/login", {
@@ -42,55 +17,26 @@ async function login(data, button) {
             headers: {
                 "Content-Type": "application/json"
             },
-            credentials: "same-origin",
-            body: JSON.stringify(data)
+            body: JSON.stringify({ accessKey })
         });
 
-        const result = await response.json();
+        const data = await response.json();
 
-        if (!response.ok || !result.success) {
-            throw new Error(result.message || "Login failed");
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Login failed");
         }
 
-        showMessage("Login successful!", "success");
-
-        if (result.role === "admin") {
-            window.location.href = "/admin.html";
-        } else {
-            window.location.href = "/app.html";
+        if (data.user?.role === "admin") {
+            throw new Error("Please use the admin login page");
         }
+
+        loginMessage.textContent = "Login successful!";
+
+        window.location.href = "/app.html";
 
     } catch (error) {
-        showMessage(error.message || "Something went wrong");
+        loginMessage.textContent = error.message;
         button.disabled = false;
+        button.textContent = "LOGIN TO DASHBOARD";
     }
-}
-
-userForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const accessKey = document.getElementById("accessKey").value.trim();
-    const button = userForm.querySelector("button[type='submit']");
-
-    if (!accessKey) {
-        showMessage("Please enter your access key");
-        return;
-    }
-
-    login({ accessKey }, button);
-});
-
-adminForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const username = document.getElementById("adminUsername").value.trim();
-    const password = document.getElementById("adminPassword").value;
-    const button = adminForm.querySelector("button[type='submit']");
-
-    if (!username || !password) {
-        showMessage("Please enter username and password");
-        return;
-    }
-
-    login({ username, password }, button);
 });

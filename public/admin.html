@@ -5,220 +5,219 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#08080d">
 
-    <title>XSON MOD | Admin Panel</title>
+    <title>XSON MOD | Admin Dashboard</title>
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/admin.css">
 </head>
 
-<body class="dashboard-body">
+<body>
 
-    <div class="admin-layout">
+    <div class="background-glow"></div>
 
-        <aside class="admin-sidebar" id="adminSidebar">
+    <div class="dashboard-layout">
+
+        <aside class="sidebar" id="adminSidebar">
 
             <div class="sidebar-brand">
-                <div class="brand-icon small">X</div>
+                <div class="brand-icon">X</div>
                 <h2>XSON <span>MOD</span></h2>
+                <small>ADMIN PANEL</small>
             </div>
 
-            <div class="admin-label">ADMINISTRATION</div>
+            <nav class="sidebar-nav">
 
-            <nav class="admin-menu">
-
-                <button class="admin-menu-item active" data-page="adminOverview">
-                    ▦ Dashboard
+                <button class="nav-item active" data-page="overview">
+                    <span>◈</span> Overview
                 </button>
 
-                <button class="admin-menu-item" data-page="usersPage">
-                    ♙ Users Management
+                <button class="nav-item" data-page="users">
+                    <span>♙</span> Users
                 </button>
 
-                <button class="admin-menu-item" data-page="keysPage">
-                    🔑 Access Keys
+                <button class="nav-item" data-page="keys">
+                    <span>⚿</span> Access Keys
                 </button>
 
-                <button class="admin-menu-item" data-page="settingsPage">
-                    ⚙ Configuration
+                <button class="nav-item" data-page="settings">
+                    <span>⚙</span> Settings
                 </button>
 
             </nav>
 
-            <div class="admin-sidebar-bottom">
-                <div class="admin-profile">
-                    <div class="admin-avatar">A</div>
-                    <div>
-                        <strong>Administrator</strong>
-                        <small>SUPER ADMIN</small>
-                    </div>
-                </div>
-
-                <button id="adminLogoutBtn" class="logout-btn">
-                    ↪ Logout
-                </button>
-            </div>
+            <button id="adminLogout" class="logout-button">
+                LOGOUT
+            </button>
 
         </aside>
 
-        <main class="admin-main">
+        <main class="dashboard-main">
 
-            <header class="admin-topbar">
-
-                <button id="adminMenuToggle" class="menu-toggle">
-                    ☰
-                </button>
-
+            <header class="topbar">
                 <div>
-                    <h2>Admin Control Panel</h2>
-                    <p>Manage your XSON MOD website</p>
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage your XSON MOD platform</p>
                 </div>
 
-                <div class="admin-status">
-                    <span class="status-dot"></span>
-                    ADMIN ONLINE
+                <div class="admin-badge">
+                    ADMINISTRATOR
                 </div>
-
             </header>
 
-            <div class="admin-content">
+            <!-- OVERVIEW -->
 
-                <section class="admin-page active" id="adminOverview">
+            <section class="admin-page active" id="overviewPage">
 
-                    <h1>Dashboard Overview</h1>
-                    <p class="admin-subtitle">Website statistics and activity.</p>
+                <h2>Platform Overview</h2>
 
-                    <div class="admin-stats">
+                <div class="stats-grid">
 
-                        <div class="admin-stat-card">
-                            <span>TOTAL USERS</span>
-                            <h2 id="totalUsers">0</h2>
-                        </div>
-
-                        <div class="admin-stat-card">
-                            <span>TOTAL KEYS</span>
-                            <h2 id="totalKeys">0</h2>
-                        </div>
-
-                        <div class="admin-stat-card">
-                            <span>ACTIVE KEYS</span>
-                            <h2 id="activeKeys">0</h2>
-                        </div>
-
+                    <div class="stat-card">
+                        <p>Total Users</p>
+                        <h2 id="totalUsers">0</h2>
                     </div>
 
-                    <div class="admin-panel-card">
-                        <h3>Welcome Administrator</h3>
-                        <p>
-                            Use the administration menu to manage users,
-                            access keys and website configuration.
-                        </p>
+                    <div class="stat-card">
+                        <p>Active Users</p>
+                        <h2 id="activeUsers">0</h2>
                     </div>
 
-                </section>
-
-                <section class="admin-page" id="usersPage">
-
-                    <h1>Users Management</h1>
-                    <p class="admin-subtitle">Create and manage user accounts.</p>
-
-                    <div class="admin-panel-card">
-
-                        <h3>Create New User</h3>
-
-                        <form id="createUserForm" class="admin-form">
-
-                            <input
-                                type="text"
-                                id="newUsername"
-                                placeholder="Enter username"
-                                minlength="3"
-                                maxlength="30"
-                                required
-                            >
-
-                            <button type="submit" class="admin-primary-btn">
-                                + Create User
-                            </button>
-
-                        </form>
-
-                        <p id="userMessage" class="admin-message"></p>
-
+                    <div class="stat-card">
+                        <p>Total Keys</p>
+                        <h2 id="totalKeys">0</h2>
                     </div>
 
-                    <div class="admin-panel-card">
-
-                        <h3>Registered Users</h3>
-
-                        <div id="usersTable">
-                            Loading users...
-                        </div>
-
+                    <div class="stat-card">
+                        <p>Active Keys</p>
+                        <h2 id="activeKeys">0</h2>
                     </div>
 
-                </section>
+                </div>
 
-                <section class="admin-page" id="keysPage">
+            </section>
 
-                    <h1>Access Key Management</h1>
-                    <p class="admin-subtitle">Generate and revoke user access keys.</p>
+            <!-- USERS -->
 
-                    <div class="admin-panel-card">
+            <section class="admin-page" id="usersPage">
 
-                        <h3>Generate Access Key</h3>
+                <h2>User Management</h2>
 
-                        <form id="createKeyForm" class="admin-form">
+                <div class="admin-card">
 
-                            <select id="keyUserId" required>
-                                <option value="">Select User</option>
-                            </select>
+                    <h3>Create New User</h3>
 
-                            <input
-                                type="number"
-                                id="keyDays"
-                                placeholder="Validity in days"
-                                min="1"
-                                max="3650"
-                                value="30"
-                                required
-                            >
+                    <form id="createUserForm">
 
-                            <button type="submit" class="admin-primary-btn">
-                                Generate Key
-                            </button>
+                        <input
+                            type="text"
+                            id="newUsername"
+                            placeholder="Enter username"
+                            required
+                        >
 
-                        </form>
+                        <button type="submit" class="login-button">
+                            CREATE USER
+                        </button>
 
-                        <div id="generatedKeyBox" class="generated-key-box" hidden>
-                            <h4>Generated Access Key</h4>
-                            <code id="generatedKey"></code>
+                    </form>
 
-                            <button id="copyKeyBtn" class="admin-secondary-btn">
-                                Copy Key
-                            </button>
-                        </div>
+                </div>
 
-                        <p id="keyMessage" class="admin-message"></p>
+                <div class="admin-card">
 
+                    <h3>All Users</h3>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td colspan="3">Loading users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
 
-                </section>
+                </div>
 
-                <section class="admin-page" id="settingsPage">
+            </section>
 
-                    <h1>Website Configuration</h1>
-                    <p class="admin-subtitle">View website feature settings.</p>
+            <!-- ACCESS KEYS -->
 
-                    <div class="admin-panel-card">
-                        <h3>Configuration Modules</h3>
-                        <div id="adminConfigList">
-                            Loading configuration...
-                        </div>
+            <section class="admin-page" id="keysPage">
+
+                <h2>Access Key Management</h2>
+
+                <div class="admin-card">
+
+                    <h3>Generate New Access Key</h3>
+
+                    <form id="createKeyForm">
+
+                        <label for="keyUser">Select User</label>
+
+                        <select id="keyUser" required>
+                            <option value="">Select User</option>
+                        </select>
+
+                        <label for="keyDays">Key Validity</label>
+
+                        <select id="keyDays" required>
+                            <option value="1">1 Day</option>
+                            <option value="7">7 Days</option>
+                            <option value="30" selected>30 Days</option>
+                            <option value="90">90 Days</option>
+                            <option value="365">365 Days</option>
+                        </select>
+
+                        <button type="submit" class="login-button">
+                            GENERATE ACCESS KEY
+                        </button>
+
+                    </form>
+
+                    <div id="generatedKeyBox" hidden>
+                        <h3>Generated Access Key</h3>
+
+                        <input
+                            type="text"
+                            id="generatedKey"
+                            readonly
+                        >
+
+                        <button type="button" id="copyKeyButton">
+                            COPY KEY
+                        </button>
+
+                        <p>Save this key securely. It may not be shown again.</p>
                     </div>
 
-                </section>
+                </div>
 
-            </div>
+            </section>
+
+            <!-- SETTINGS -->
+
+            <section class="admin-page" id="settingsPage">
+
+                <h2>Website Settings</h2>
+
+                <div class="admin-card">
+                    <h3>Configuration</h3>
+
+                    <div id="adminConfigList">
+                        Loading configuration...
+                    </div>
+                </div>
+
+            </section>
 
         </main>
 
